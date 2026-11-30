@@ -5,14 +5,14 @@
  * role = what you achieved, org = who ran it, period = when.
  *
  * Sources
- *   ICPC        your ICPC ID record (linked in the entry): three Indonesia National Contest seasons in a row
+ *   ICPC        your ICPC ID record (linked in the entry): three Indonesia National Contest seasons in a row;
+ *               photos in src/assets/photos/ICPC (team DFS photo card, and the opening of the Asia
+ *               Jakarta Regional at BINUS University, 28 to 30 Nov 2026)
  *   Codeforces  official API (user.info, user.rating), Nov 2026: Specialist since Jun 2025, max 1415
  *   BPI   LinkedIn, Honors & Awards; photos in src/assets/photos/AMN (Asrama Mahasiswa Nusantara)
  *
- * To add ICPC photos: put them in src/assets/photos/achievements/icpc_jakarta_2026/ (1.jpeg,
- * 2.jpeg, ...), run `pnpm photos`, then add to the ICPC entry:
- *   photos: album('achievements/icpc_jakarta_2026', 'ICPC Asia Jakarta Regional 2026'),
- * After the Regional, add the final rank to `description` and one line to `highlights`.
+ * When the Regional results are out, add the final rank to the ICPC entry's `description` and one
+ * line to its `highlights`.
  */
 import { album } from '../photos'
 import type { Experience } from '../types'
@@ -30,6 +30,7 @@ export const achievements: Experience[] = [
       '2024 Indonesia National Contest: 57th place (team FSD)',
     ],
     link: 'https://icpc.global/ICPCID/H2I2ANG1YSVS',
+    photos: album('ICPC', 'Team DFS from ITS and the opening of the ICPC Asia Jakarta Regional 2026 at BINUS University'),
   },
   {
     role: 'Specialist, max rating 1415',
