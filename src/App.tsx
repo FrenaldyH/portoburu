@@ -28,7 +28,7 @@ export function App() {
         Skip to content
       </a>
 
-      <div className="mx-auto max-w-6xl px-6 md:px-12 lg:flex lg:justify-between lg:gap-12 lg:px-16">
+      <div className="mx-auto max-w-7xl px-6 md:px-12 lg:flex lg:justify-between lg:gap-12 lg:px-16">
         <Header />
         <main id="content" className="pt-16 pb-24 lg:w-[54%] lg:py-16">
           <About />

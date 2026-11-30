@@ -159,7 +159,8 @@ into anchor ids: `"Teaching & Lab"` becomes `teaching-lab`, so `#teaching-lab` j
 
 `App.tsx` sets up two columns on desktop and one on phones:
 
-- **Desktop (from 1024px):** a centered container (`max-w-6xl`) with `flex`. The `Header` takes
+- **Desktop (from 1024px):** a centered container (`max-w-7xl`, at most 1280px wide, which keeps
+  lines of text at a readable length on wide monitors) with `flex`. The `Header` takes
   42% of the width and is `sticky top-0 h-screen`: it stays in place while `<main>` (54%)
   scrolls. Its content is spread with `justify-between`, so the contact pills sit at the
   bottom. This layout follows Brittany Chiang's portfolio.
@@ -182,7 +183,7 @@ Tab, and lets them jump past the header.
 | `About.tsx` | About text and skills | none | Heading visible on phones only |
 | `GroupSection.tsx` | One group | none | Subheadings and anchors only when a group has several sections |
 | `SectionBody.tsx` | Picks the layout | none | `switch` on `kind` with a checked return type |
-| `Row.tsx` | One numbered row | none | Grid of 2 columns on phones, 3 from 640px |
+| `Row.tsx` | One numbered row | none | Grid of 2 columns on phones, 3 from 640px; photo column 10.5rem, 13rem from 1280px |
 | `TripCard.tsx` | One photo card | none | Joins elevation and location with ` · ` |
 | `PhotoStack.tsx` | Photo deck | `current`, `open` | Crossfade without any animation library |
 | `Lightbox.tsx` | Full-size viewer | none (controlled by `PhotoStack`) | Native `<dialog>` |

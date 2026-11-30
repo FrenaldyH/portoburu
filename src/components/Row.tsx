@@ -5,7 +5,8 @@
  * Experience section.
  *   Without photos:  number | title, subtitle, details | date on the right
  *   With photos:     number | title, subtitle, date, details | photo deck on the right
- *                    (on phones the deck moves under the text)
+ *                    (on phones the deck moves under the text). The deck column is 10.5rem
+ *                    wide, 13rem from 1280px (xl), where the wider page leaves room for it.
  * Details are optional and shown in this order: description, highlights (bulleted), tags, links.
  * The whole row gets a subtle background on hover.
  *
@@ -40,7 +41,7 @@ export function Row({ index, title, subtitle, meta, description, highlights, tag
   return (
     <li
       className={`-mx-3 grid grid-cols-[1.75rem_1fr] gap-x-3 rounded-lg p-3 transition-colors hover:bg-surface motion-reduce:transition-none ${
-        hasPhotos ? 'sm:grid-cols-[1.75rem_1fr_10.5rem]' : 'sm:grid-cols-[1.75rem_1fr_auto]'
+        hasPhotos ? 'sm:grid-cols-[1.75rem_1fr_10.5rem] xl:grid-cols-[1.75rem_1fr_13rem]' : 'sm:grid-cols-[1.75rem_1fr_auto]'
       }`}
     >
       <span aria-hidden="true" className="pt-px font-mono text-xs text-subtle tabular-nums">

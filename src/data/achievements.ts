@@ -6,8 +6,9 @@
  *
  * Sources
  *   ICPC        your ICPC ID record (linked in the entry): three Indonesia National Contest seasons in a row;
- *               photos in src/assets/photos/ICPC (team DFS photo card, and the opening of the Asia
- *               Jakarta Regional at BINUS University, 28 to 30 Nov 2026)
+ *               photos in src/assets/photos/ICPC: team DFS (cut out of the official photo card)
+ *               and the Regional opening at BINUS University, 28 to 30 Nov 2026. Both are cropped
+ *               to landscape so they fill the 4:3 photo frame instead of losing top and bottom.
  *   Codeforces  official API (user.info, user.rating), Nov 2026: Specialist since Jun 2025, max 1415
  *   BPI   LinkedIn, Honors & Awards; photos in src/assets/photos/AMN (Asrama Mahasiswa Nusantara)
  *

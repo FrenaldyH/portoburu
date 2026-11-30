@@ -6,6 +6,10 @@
  *
  * Fields
  *   tagline    one line under your name
+ *   education  the date range is glued together: \u00a0 (non-breaking space) before the dash,
+ *              then \u2060 (word joiner) and \u00a0 after it. Browsers may still break a line
+ *              right after a dash, and the word joiner forbids that, so "2024 – Present"
+ *              never splits across two lines.
  *   about      one string per paragraph; keep it short
  *   socials    contact pills, in this order; the Email pill is added after them automatically
  *   skills     plain list, no percentages or skill bars
@@ -19,7 +23,7 @@ export const profile: Profile = {
   name: 'Frenaldy Bestabba Hasugian',
   tagline: 'Informatics student at ITS building backend systems, grounded in competitive programming.',
   location: 'Surabaya, Indonesia',
-  education: 'Informatics, Sepuluh Nopember Institute of Technology (2024 – Present)',
+  education: 'Informatics, Sepuluh Nopember Institute of Technology (2024\u00a0–\u2060\u00a0Present)',
   about: [
     "I'm an Informatics student at ITS focused on backend development, big data, and optimization.",
     'Outside of coding, I spend my free time traveling and hiking.',
