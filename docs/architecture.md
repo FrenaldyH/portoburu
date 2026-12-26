@@ -178,8 +178,12 @@ Tab, and lets them jump past the header.
 | `App.tsx` | Page layout | none | Never changes when content is added |
 | `Header.tsx` | Left column | none | Name doubles as a "back to top" link (`href="#"`) |
 | `Nav.tsx` | Section menu | via hook | Built from `groups`, so new groups appear automatically |
-| `ContactLinks.tsx` | Contact pills | none | Socials, then Email, then Resume if set |
-| `EmailPill.tsx` | Email pill | `copied` | Label swap is pure CSS; only "Copied" uses state |
+| `ContactLinks.tsx` | Contact pills | none | CV first, then socials, then Email |
+| `CvMenu.tsx` | CV pill with a language menu | none | Popover API: the browser opens and closes it |
+| `CvPanel.tsx` | "No cookies" joke panel, large screens | `state` | Shown once; the choice is kept in `localStorage` |
+| `ContactFab.tsx` | Floating contact button, phones | `visible` | Appears when the contact pills scroll away |
+| `ThemeToggle.tsx` | Dark/light button | `theme` | Sets `data-theme` on `<html>` |
+| `EmailPill.tsx` | Email pill | `copied` | Address in a CSS tooltip, so hovering never resizes the pill |
 | `About.tsx` | About text and skills | none | Heading visible on phones only |
 | `GroupSection.tsx` | One group | none | Subheadings and anchors only when a group has several sections |
 | `SectionBody.tsx` | Picks the layout | none | `switch` on `kind` with a checked return type |
@@ -242,11 +246,36 @@ page behind it from scrolling.
 
 ### The email pill (`EmailPill`)
 
-Both labels ("Email" and the address) are always in the markup; CSS shows one or the other
-with `group-hover/email:` and `group-focus-visible/email:`. Clicking calls
-`navigator.clipboard.writeText` and shows "Copied" for two seconds. If the browser refuses the
-clipboard, it falls back to a `mailto:` link. A visually hidden element with `role="status"`
-makes screen readers announce "Copied to clipboard".
+Hovering or focusing the pill shows the address in a tooltip, with pure CSS
+(`group-hover/email:`). The pill itself never changes size. An earlier version replaced the label
+with the address, which caused a hover loop: the wider pill wrapped to the next line, away from
+the mouse; without the mouse it shrank and jumped back under it; and so on, many times a second.
+The rule to remember: **hover must not move or resize the element being hovered.** The tooltip is
+`absolute`, so it takes no space, and `pointer-events-none`, so the mouse passes through it.
+
+Clicking calls `navigator.clipboard.writeText` and the tooltip says "Copied" for two seconds. If
+the browser refuses the clipboard, it falls back to a `mailto:` link. A visually hidden element
+with `role="status"` makes screen readers announce "Copied to clipboard".
+
+### The menus (`CvMenu`, `ContactFab`)
+
+Both use the browser's Popover API: `popoverTarget="cv-menu"` on a button opens the element with
+that id and the `popover` attribute. For free, that gives closing with Esc or a click outside,
+keyboard focus returning to the button, and drawing above everything else.
+
+`ContactFab` appears when the contact pills leave the screen. An `IntersectionObserver` reports
+that. Its watched area is stretched far below the screen, so "not visible" can only mean "scrolled
+past", even when the visitor jumps down with an #anchor link.
+
+### The themes (`ThemeToggle`)
+
+Every color utility reads a CSS variable: `text-muted` means `color: var(--color-muted)`. The light
+theme only gives those variables other values under `:root[data-theme="light"]`, so no component
+needs to know which theme is active. The exceptions sit on black in both themes (the photo viewer
+and the zoom icon on photos) and use fixed white.
+
+React starts after the first paint, too late to restore a saved theme without a flash. A small
+script in the `<head>` of `index.html` therefore sets `data-theme` before anything is drawn.
 
 ### The spotlight (`Spotlight`)
 

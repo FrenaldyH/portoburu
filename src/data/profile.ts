@@ -11,9 +11,9 @@
  *              right after a dash, and the word joiner forbids that, so "2024 – Present"
  *              never splits across two lines.
  *   about      one string per paragraph; keep it short
- *   socials    contact pills, in this order; the Email pill is added after them automatically
+ *   socials    contact pills, in this order, between the CV pill and the Email pill
+ *   cv         one PDF per language, in menu order; refresh the files with `pnpm cv`
  *   skills     plain list, no percentages or skill bars
- *   resumeUrl  optional: put cv.pdf in public/ and add `resumeUrl: '/cv.pdf'` to show a Resume pill
  *
  * The field types are documented in src/types.ts (Profile).
  */
@@ -25,7 +25,7 @@ export const profile: Profile = {
   location: 'Surabaya, Indonesia',
   education: 'Informatics, Sepuluh Nopember Institute of Technology (2024\u00a0–\u2060\u00a0Present)',
   about: [
-    "I'm an Informatics student at ITS focused on backend development, big data, and optimization.",
+    "I'm an Informatics student at ITS focused on backend development with Go and PostgreSQL.",
     'Outside of coding, I spend my free time traveling and hiking.',
   ],
   email: 'frenaldyh@gmail.com',
@@ -34,6 +34,10 @@ export const profile: Profile = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/frenaldyh/' },
     { label: 'Codeforces', url: 'https://codeforces.com/profile/FrenH' },
     { label: 'YouTube', url: 'https://www.youtube.com/@Frenaldyh' },
+  ],
+  cv: [
+    { label: 'English', url: '/cv-en.pdf' },
+    { label: 'Indonesia', url: '/cv-id.pdf' },
   ],
   skills: [
     'Go',

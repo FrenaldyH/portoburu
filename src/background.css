@@ -15,7 +15,12 @@
  * Tuning knobs (in :root)
  *   --dust-near, --dust-far   0 hides a layer, 1 shows the dots at full brightness
  *   --spot-strength           0.03 = barely there, 0.08 = clearly visible
+ *   --spot-color              light in the dark theme, a soft shadow in the light theme
  *   --spot-x, --spot-y        mouse position written by Spotlight.tsx; start off-screen
+ *
+ * The light theme has its own values and black copies of the dots (assets/dust/*-light.svg).
+ * Inverting the white dots with a CSS filter would need no extra files, but filters a layer as tall
+ * as the whole page.
  *
  * This file sits next to index.css (not in a subfolder) so the relative url() paths resolve the
  * same way after Tailwind inlines it into index.css.
@@ -24,8 +29,16 @@
   --dust-near: 0.55;
   --dust-far: 0.35;
   --spot-strength: 0.05;
+  --spot-color: 255 255 255;
   --spot-x: -1000px;
   --spot-y: -1000px;
+}
+
+:root[data-theme="light"] {
+  --dust-near: 0.35;
+  --dust-far: 0.25;
+  --spot-strength: 0.035;
+  --spot-color: 0 0 0;
 }
 
 body {
@@ -54,6 +67,14 @@ body::after {
   opacity: var(--dust-near);
 }
 
+:root[data-theme="light"] body::before {
+  background-image: url("./assets/dust/far-light.svg");
+}
+
+:root[data-theme="light"] body::after {
+  background-image: url("./assets/dust/near-light.svg");
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::before {
     position: absolute;
@@ -63,7 +84,7 @@ body::after {
 .spotlight {
   background: radial-gradient(
     600px circle at var(--spot-x) var(--spot-y),
-    rgb(255 255 255 / var(--spot-strength)),
+    rgb(var(--spot-color) / var(--spot-strength)),
     transparent 70%
   );
 }

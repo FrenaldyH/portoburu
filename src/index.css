@@ -9,11 +9,18 @@
  *      --color-border   #1f1f1f  1px hairline borders
  *      --color-fg       #ededed  primary text
  *      --color-muted    #a1a1a1  secondary text
- *      --color-subtle   #6b6b6b  metadata: years, indexes, tags
+ *      --color-subtle   #7d7d7d  metadata: years, indexes, tags
  *      --font-sans, --font-mono  Geist and Geist Mono (loaded in index.html)
- * 3. Base styles: dark native controls and scrollbars, smooth jumps to #anchors (unless the
+ *    These are the dark theme. [data-theme='light'] on <html> (set by ThemeToggle) replaces the
+ *    values, and every utility follows. Keep text colors at a contrast of 4.5 or more against
+ *    both bg and surface.
+ * 3. Base styles: native controls and scrollbars that match the theme, smooth jumps to #anchors (unless the
  *    visitor asked their OS for reduced motion), no page scroll behind an open photo viewer,
- *    and a clear focus ring for keyboard users.
+ *    and a clear focus ring for keyboard users (always white in the photo viewer, which is black
+ *    in both themes).
+ * 4. Popup menu positions: .menu-corner sits above the floating contact button; .menu-above is
+ *    anchored to the button that opened it. Browsers without anchor positioning show that menu in
+ *    the middle of the screen, which still works.
  */
 @import "tailwindcss";
 @import "./background.css";
@@ -24,15 +31,28 @@
   --color-border: #1f1f1f;
   --color-fg: #ededed;
   --color-muted: #a1a1a1;
-  --color-subtle: #6b6b6b;
+  --color-subtle: #7d7d7d;
 
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
+:root[data-theme="light"] {
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-border: #e5e5e5;
+  --color-fg: #171717;
+  --color-muted: #525252;
+  --color-subtle: #6b6b6b;
+}
+
 @layer base {
   html {
     color-scheme: dark;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
   }
 
   body {
@@ -52,5 +72,27 @@
   :focus-visible {
     outline: 2px solid var(--color-fg);
     outline-offset: 2px;
+  }
+
+  dialog :focus-visible {
+    outline-color: white;
+  }
+
+  [popover] {
+    margin: auto;
+  }
+}
+
+.menu-corner {
+  inset: auto 1rem 4.75rem auto;
+  margin: 0;
+}
+
+@supports (position-area: top) {
+  .menu-above {
+    inset: auto;
+    margin: 0 0 0.5rem;
+    position-area: top span-right;
+    position-try-fallbacks: flip-inline;
   }
 }

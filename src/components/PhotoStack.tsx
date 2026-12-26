@@ -93,7 +93,7 @@ export function PhotoStack({ photos, frame }: PhotoStackProps) {
           type="button"
           onClick={() => setOpen(current)}
           aria-label="View photo full size"
-          className="absolute right-2 bottom-2 rounded bg-black/70 p-1.5 text-fg hover:bg-black"
+          className="absolute right-2 bottom-2 rounded bg-black/70 p-1.5 text-white hover:bg-black"
         >
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-3.5">
             <path d="M10 2h4v4M6 14H2v-4M14 2 9 7M2 14l5-5" />

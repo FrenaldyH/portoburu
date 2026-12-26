@@ -8,19 +8,19 @@
   twitter:* tags build the card shown when the link is shared in chat and social apps. Those apps
   read only this file and never run JavaScript, so the tags must live here, not in React. The
   card image is public/og.png (source: scripts/og-image.html).
-  After the first deploy, add five more meta tags with the site's full address (written here as
-  property = content, not as tags, because this comment ships in the built page and simple
-  scrapers might read a tag-shaped example as real):
-    og:url           https://ADDRESS/
-    og:image         https://ADDRESS/og.png
-    og:image:width   1200
-    og:image:height  630
-    og:image:alt     Frenaldy Bestabba Hasugian, Informatics student at ITS
+  Theme: the inline script applies a saved light theme before the first paint (see
+  src/components/ThemeToggle.tsx). Dark is the default.
+  og:url and og:image must be full addresses; change both if the site moves to another domain.
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
     <title>Frenaldy Bestabba Hasugian</title>
     <meta
       name="description"
@@ -32,6 +32,11 @@
       property="og:description"
       content="Informatics student at ITS building backend systems, grounded in competitive programming. Projects, achievements, experience, and adventures."
     />
+    <meta property="og:url" content="https://frenaldyh.vercel.app/" />
+    <meta property="og:image" content="https://frenaldyh.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Frenaldy Bestabba Hasugian, Informatics student at ITS" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

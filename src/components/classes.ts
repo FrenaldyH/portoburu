@@ -10,6 +10,8 @@
  *   tagClass           small rounded label for skills and tech stacks; brightens on hover
  *   groupHeadingClass  section heading (ABOUT, PROJECTS, ...); on phones it sticks to the top of
  *                      the screen while its section scrolls, on desktop it is a plain heading
+ *   menuClass          box of a popup menu (CvMenu, ContactFab); its position comes from index.css
+ *   menuItemClass      one link in such a menu, at least 44px tall so it is easy to tap
  */
 export const pillClass =
   'inline-block rounded-full border border-border px-3 py-1.5 text-fg transition-colors hover:border-fg hover:bg-surface motion-reduce:transition-none'
@@ -19,3 +21,7 @@ export const tagClass =
 
 export const groupHeadingClass =
   'sticky top-0 z-10 -mx-6 bg-bg px-6 py-4 font-mono text-xs tracking-widest text-fg uppercase md:-mx-12 md:px-12 lg:static lg:mx-0 lg:bg-transparent lg:px-0'
+
+export const menuClass = 'rounded-lg border border-border bg-surface p-1 font-mono text-xs text-fg'
+
+export const menuItemClass = 'flex min-h-11 items-center rounded px-3 pr-6 hover:bg-border'

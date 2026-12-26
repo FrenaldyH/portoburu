@@ -8,9 +8,9 @@
  *             src comes from album() in photos.ts; alt describes the photo for screen readers.
  * Social      label, url
  *             One contact pill, e.g. { label: 'GitHub', url: 'https://github.com/...' }.
- * Profile     name, tagline, location, education, about, email, socials, skills, resumeUrl?
- *             about holds one string per paragraph; resumeUrl is e.g. '/cv.pdf' after putting
- *             cv.pdf in public/.
+ * Profile     name, tagline, location, education, about, email, socials, cv, skills
+ *             about holds one string per paragraph; cv holds one link per language, to the PDFs
+ *             in public/ made by `pnpm cv`.
  * Project     title, description, year, tech, repoUrl?, demoUrl?, videoUrl?, image?
  *             description is 1-2 sentences: the problem it solves and what is notable.
  * Trip        place, elevation?, location, date, photos, note?
@@ -39,8 +39,8 @@ export type Profile = {
   about: string[]
   email: string
   socials: Social[]
+  cv: Social[]
   skills: string[]
-  resumeUrl?: string
 }
 
 export type Project = {

@@ -8,7 +8,7 @@ How to change the content of the site and get it online. For how the code works,
 - [The edit loop](#the-edit-loop)
 - [Content rules](#content-rules)
 - [Recipes](#recipes): profile, projects, demo videos, experience and achievements, photos,
-  hikes and trips, new categories, resume, link preview image, visual effects
+  hikes and trips, new categories, CV, link preview image, visual effects
 - [Deploy](#deploy): first deploy on Vercel, updates, rollbacks, build failures
 - [Troubleshooting](#troubleshooting)
 
@@ -43,7 +43,7 @@ Everything in the left column and the About block comes from `src/data/profile.t
 | `about` | About paragraphs, one string per paragraph |
 | `socials` | Contact pills, in this order; the Email pill is added after them automatically |
 | `skills` | Skill tags under About |
-| `resumeUrl` | Optional Resume pill (see [Add a resume](#add-a-resume)) |
+| `cv` | One link per language (see [Update the CV](#update-the-cv)) |
 
 ### Add a project
 
@@ -85,6 +85,7 @@ Pick the file by the section it belongs to:
 |---|---|
 | Competitions & Scholarships | `src/data/achievements.ts` |
 | Certifications | `src/data/certifications.ts` |
+| Work | `src/data/work.ts` |
 | Teaching & Lab | `src/data/teaching.ts` |
 | Organizations | `src/data/organizations.ts` |
 | Committees | `src/data/committees.ts` |
@@ -169,13 +170,28 @@ If `kind` and `items` do not match (for example `kind: 'trip'` with `Experience[
 `pnpm build` fails and names the line. A category that needs a completely new layout is a code
 change: see "Add a new layout" in [architecture.md](architecture.md#add-a-new-layout).
 
-### Add a resume
+### Update the CV
 
-1. Export the CV as PDF and save it as `public/cv.pdf`.
-2. In `src/data/profile.ts`, add `resumeUrl: '/cv.pdf',`.
+After editing the CV in Google Docs, run:
 
-A Resume pill appears after the Email pill. Files in `public/` are published as they are, so
-the file is reachable at `https://<your-site>/cv.pdf`. Re-export it whenever the CV changes.
+```bash
+pnpm cv
+```
+
+It downloads the Indonesian and English tabs, removes the phone number from the copies, and writes
+`public/cv-id.pdf` and `public/cv-en.pdf`. The Google Doc itself is not changed. Open both files
+before committing them.
+
+- It stops with an error, and keeps the old files, if a PDF still contains a phone number, contains
+  a Master tab, or is longer than two pages.
+- It needs the document id in `.env.local` (`CV_DOC_ID=...`). Git ignores that file, because this
+  repository is public and anyone with the id can open the whole document.
+- The document must be shared as "Anyone with the link: Viewer" while the script runs. It can be
+  restricted again afterwards.
+
+The links are the `cv` list in `src/data/profile.ts`. They appear in the CV pill, in the "no
+cookies" panel (large screens), and in the floating contact button (phones). To see the panel again
+after closing it, run `localStorage.removeItem('cv-panel')` in the browser console and reload.
 
 ### Update the link preview image
 
@@ -191,7 +207,8 @@ in `profile.ts`. To regenerate it, follow the four steps at the top of
 |---|---|---|
 | Dust brightness | `src/background.css`, `:root` | `--dust-near`, `--dust-far`: 0 hides a layer, 1 is full brightness |
 | Mouse spotlight | `src/background.css`, `:root` | `--spot-strength`: 0.03 barely there, 0.08 clearly visible |
-| Colors and fonts | `src/index.css`, `@theme` | `--color-*`, `--font-*` |
+| Dark theme colors, fonts | `src/index.css`, `@theme` | `--color-*`, `--font-*` |
+| Light theme colors | `src/index.css`, `:root[data-theme="light"]` | The same `--color-*` names. Keep text at a contrast of 4.5 or more |
 
 ## Deploy
 

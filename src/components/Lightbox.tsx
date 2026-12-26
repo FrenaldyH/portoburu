@@ -5,7 +5,8 @@
  * backdrop, focus trapping, and closing with Esc. Left/right arrow keys and the Prev/Next buttons
  * switch photos, wrapping around at both ends. Clicking the backdrop (which lands on the <dialog>
  * itself, not on the photo) or the Close button closes it. While it is open, index.css stops the
- * page behind it from scrolling.
+ * page behind it from scrolling. The backdrop is black in both themes, so the text here uses fixed
+ * light colors instead of the theme's.
  *
  * Exports
  *   Lightbox({ photos, index, onChange })
@@ -47,7 +48,7 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
         if (event.key === 'ArrowLeft') step(-1)
         if (event.key === 'ArrowRight') step(1)
       }}
-      className="m-auto max-h-none max-w-none bg-transparent p-0 text-fg backdrop:bg-black/90"
+      className="m-auto max-h-none max-w-none bg-transparent p-0 text-white backdrop:bg-black/90"
     >
       {index !== null && (
         <figure className="flex flex-col items-center gap-4">
@@ -56,9 +57,9 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
             alt={photos[index].alt}
             className="max-h-[80vh] max-w-[92vw] rounded-md object-contain"
           />
-          <figcaption className="flex items-center gap-6 font-mono text-xs text-muted">
+          <figcaption className="flex items-center gap-6 p-1 font-mono text-xs text-neutral-300">
             {photos.length > 1 && (
-              <button type="button" onClick={() => step(-1)} className="hover:text-fg">
+              <button type="button" onClick={() => step(-1)} className="hover:text-white">
                 ← Prev
               </button>
             )}
@@ -66,11 +67,11 @@ export function Lightbox({ photos, index, onChange }: LightboxProps) {
               {index + 1} / {photos.length}
             </span>
             {photos.length > 1 && (
-              <button type="button" onClick={() => step(1)} className="hover:text-fg">
+              <button type="button" onClick={() => step(1)} className="hover:text-white">
                 Next →
               </button>
             )}
-            <button type="button" onClick={() => ref.current?.close()} className="hover:text-fg">
+            <button type="button" onClick={() => ref.current?.close()} className="hover:text-white">
               Close
             </button>
           </figcaption>

@@ -8,7 +8,8 @@ Built with React 19, TypeScript 7, Vite 8, and Tailwind CSS 4. Hosted on Vercel.
 
 ## Quick start
 
-Requirements: Node.js 24, pnpm 11, and ImageMagick 7 (only for `pnpm photos`).
+Requirements: Node.js 24, pnpm 11, and ImageMagick 7 (only for `pnpm photos`). `pnpm cv` also needs LibreOffice,
+poppler, and zip.
 
 ```bash
 pnpm install   # once, after cloning
@@ -24,13 +25,14 @@ pnpm dev       # http://localhost:5173, updates on every save
 | `pnpm lint` | Oxlint: catches React hook mistakes and suspicious code | Before every commit |
 | `pnpm preview` | Serves the built `dist/` at http://localhost:4173 | To check a production build |
 | `pnpm photos` | Shrinks photos over 1600px and strips EXIF metadata (including GPS) | After adding photos |
+| `pnpm cv` | Exports both CV PDFs from Google Docs, without the phone number | After editing the CV |
 
 ## Project map
 
 ```
 index.html              page shell: title, favicon, fonts
 public/                 copied as-is to the site root (favicon.svg, og.png link preview image)
-scripts/                optimize-photos.sh (`pnpm photos`), og-image.html (source of og.png)
+scripts/                optimize-photos.sh (`pnpm photos`), export-cv.sh (`pnpm cv`), og-image.html (source of og.png)
 src/
   main.tsx              entry point: mounts <App />
   App.tsx               layout: sticky header on the left, content on the right

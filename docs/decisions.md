@@ -193,6 +193,29 @@ Two effects were added later on request, the dust and the mouse spotlight. Both 
 (their strength is one variable each in `background.css`), cost no JavaScript on scroll, and
 switch off for visitors who prefer reduced motion.
 
+### Dark by default, light on request
+
+Black is this site's identity, so it is what everyone sees first, whatever their device prefers. The
+light theme is one click away and remembered. Cost: visitors whose device is set to light must click
+once. Alternative: follow the device setting; most people would then first meet the version that
+was designed second.
+
+### The CV as PDF files, not a link to the Google Doc
+
+The document has working tabs and a phone number that do not belong on a public site. The PDFs are
+made from it by `pnpm cv`, which refuses to publish a phone number. Cost: the files must be
+regenerated after each edit.
+
+### A joke panel, but never the only way to the CV
+
+People close cookie banners without reading them, so the "no cookies" panel is an extra. The CV pill
+is always there. The panel never blocks the page and shows once.
+
+### A floating contact button on phones only
+
+On large screens the contact links never leave the screen, so a floating button would repeat them.
+On phones they scroll away, and the button brings them back.
+
 ### Motion
 
 Transitions only respond to the visitor (hover, click), last 150 to 300 ms, and every one has a
@@ -206,7 +229,6 @@ the site does not have yet:
 | Left out | Reason | Add it when |
 |---|---|---|
 | Command palette (⌘K) | One page with a visible menu | The site grows to several pages |
-| Light mode toggle | The design is black by intent | Visitors ask for it |
 | Map of hikes | Needs a map library and tiles | There are enough hikes to make a map interesting |
 | Blog | No posts yet | There are three or more posts ready |
 | Contact form | Needs a backend or a third-party service; the Email pill covers it | Never, most likely |

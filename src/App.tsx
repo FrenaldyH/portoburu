@@ -2,16 +2,19 @@
  * App
  *
  * Page layout: the sticky Header on the left and the scrolling content on the right (About, then
- * one GroupSection per group from sections.ts). Also renders the mouse Spotlight and a "Skip to
- * content" link that appears when a keyboard user presses Tab.
+ * one GroupSection per group from sections.ts). Also renders the mouse Spotlight, a "Skip to
+ * content" link that appears when a keyboard user presses Tab, the CV panel (large screens), and
+ * the floating contact button (phones).
  *
  * All content comes from src/data through src/sections.ts, so adding items or categories never
  * touches this file.
  *
  * Exports: App
- * Uses: Header, About, GroupSection, Spotlight, sections.ts (groups)
+ * Uses: Header, About, GroupSection, Spotlight, CvPanel, ContactFab, sections.ts (groups)
  */
 import { About } from './components/About'
+import { ContactFab } from './components/ContactFab'
+import { CvPanel } from './components/CvPanel'
 import { GroupSection } from './components/GroupSection'
 import { Header } from './components/Header'
 import { Spotlight } from './components/Spotlight'
@@ -37,6 +40,9 @@ export function App() {
           ))}
         </main>
       </div>
+
+      <CvPanel />
+      <ContactFab />
     </>
   )
 }
