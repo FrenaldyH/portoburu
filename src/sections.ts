@@ -20,6 +20,7 @@
  *   Section, Group   types
  *   sections         the outline above
  *   groups           sections bundled by group, in page order; drives the menu and the page
+ *   navItems, navIds the menu entries (About, then every group) and their ids; used by Nav and PhoneNav
  *   slug(text)       URL-safe anchor id: "Teaching & Lab" -> "teaching-lab"
  */
 import { achievements } from './data/achievements'
@@ -68,3 +69,7 @@ export const groups: Group[] = [...Map.groupBy(sections, (section) => section.gr
   title,
   sections: items,
 }))
+
+export const navItems = [{ id: 'about', title: 'About', sections: [] }, ...groups]
+
+export const navIds = navItems.map((item) => item.id)

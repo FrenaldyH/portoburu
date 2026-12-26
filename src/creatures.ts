@@ -1,7 +1,7 @@
 /**
  * Creatures
  *
- * The small animals that follow the mouse: fireflies in the dark theme, a fly or a butterfly in the
+ * The small animals that follow the mouse or a finger: fireflies in the dark theme, a fly or a butterfly in the
  * light theme. This file holds how they move and how they look, with no React and no libraries;
  * components/Creature.tsx runs the animation and components/CreatureMenu.tsx lets the visitor choose.
  *
@@ -10,7 +10,7 @@
  *   drag    how quickly it slows down: higher is calmer
  *   orbit   how far from the mouse it circles, [smallest, largest] in pixels
  *   turn    how fast it circles
- *   count   how many there are
+ *   count   how many there are; screens narrower than SMALL_SCREEN get 60% of it, rounded up
  * `rest` goes from 0 (flying) to 1 (still) while the mouse is idle and scales all movement, so they
  * settle down softly instead of freezing.
  *
@@ -66,12 +66,14 @@ const settings = {
 
 const GLOW = 0.6
 const FADE_IN = 800
+const SMALL_SCREEN = 640
 
 const between = (low: number, high: number) => low + Math.random() * (high - low)
 
 export function spawn(kind: Kind, mouse: Point, now: number): Bug[] {
   const { count, orbit } = settings[kind]
-  return Array.from({ length: count }, () => ({
+  const amount = window.innerWidth < SMALL_SCREEN ? Math.ceil(count * 0.6) : count
+  return Array.from({ length: amount }, () => ({
     x: mouse.x + between(-200, 200),
     y: mouse.y + between(-150, 150),
     vx: 0,

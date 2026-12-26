@@ -18,9 +18,14 @@
  *    visitor asked their OS for reduced motion), no page scroll behind an open photo viewer,
  *    and a clear focus ring for keyboard users (always white in the photo viewer, which is black
  *    in both themes).
- * 4. Popup menu positions: .menu-corner sits above the floating contact button; .menu-above is
+ * 4. Popup menus: they fade and grow in when opened. @starting-style gives the values to start
+ *    from, and allow-discrete keeps the menu on screen while it fades out.
+ *    Positions: .menu-corner sits above the floating contact button, .menu-top below the section
+ *    bar on phones; .menu-above is
  *    anchored to the button that opened it, and opens below it when there is no room above. Browsers without anchor positioning show that menu in
  *    the middle of the screen, which still works.
+ * 5. The floating contact button (.fab): pops in with a small overshoot, and swaps its icon for a
+ *    cross while its menu is open. Visitors who asked for reduced motion get no movement.
  */
 @import "tailwindcss";
 @import "./background.css";
@@ -86,6 +91,61 @@
 .menu-corner {
   inset: auto 1rem 4.75rem auto;
   margin: 0;
+  transform-origin: bottom right;
+}
+
+.menu-top {
+  inset: 3.5rem auto auto 1rem;
+  margin: 0;
+  transform-origin: top left;
+}
+
+.fab-cross,
+.fab:has(+ :popover-open) .fab-bubble {
+  opacity: 0;
+  rotate: -90deg;
+}
+
+.fab:has(+ :popover-open) .fab-cross {
+  opacity: 1;
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fab {
+    transition:
+      scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 200ms;
+  }
+
+  .fab path {
+    transform-origin: center;
+    transition:
+      opacity 200ms,
+      rotate 200ms;
+  }
+
+  [popover] {
+    opacity: 0;
+    scale: 0.9;
+    transition:
+      opacity 180ms,
+      scale 180ms ease-out,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+  }
+
+  [popover]:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    [popover]:popover-open {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
 }
 
 @supports (position-area: top) {

@@ -8,10 +8,9 @@
  *   pillClass          outlined contact pill (GitHub, LinkedIn, Email, ...): thin gray border and
  *                      white text; border and background light up on hover
  *   tagClass           small rounded label for skills and tech stacks; brightens on hover
- *   groupHeadingClass  section heading (ABOUT, PROJECTS, ...); on phones it sticks to the top of
- *                      the screen while its section scrolls, on desktop it is a plain heading
+ *   groupHeadingClass  section heading (ABOUT, PROJECTS, ...)
  *   roundButtonClass   round 44px icon button (theme, creature); add `grid` to show it
- *   menuClass          box of a popup menu (CvMenu, CreatureMenu, ContactFab); its position comes from index.css
+ *   menuClass          box of a popup menu (CvMenu, CreatureMenu, ContactFab, PhoneNav); its position comes from index.css
  *   menuItemClass      one link in such a menu, at least 44px tall so it is easy to tap
  */
 export const pillClass =
@@ -21,7 +20,7 @@ export const tagClass =
   'rounded-full border border-border px-2 py-0.5 font-mono text-[11px] text-muted transition-colors hover:border-subtle hover:text-fg motion-reduce:transition-none'
 
 export const groupHeadingClass =
-  'sticky top-0 z-10 -mx-6 bg-bg px-6 py-4 font-mono text-xs tracking-widest text-fg uppercase md:-mx-12 md:px-12 lg:static lg:mx-0 lg:bg-transparent lg:px-0'
+  'py-4 font-mono text-xs tracking-widest text-fg uppercase'
 
 export const roundButtonClass =
   'size-11 shrink-0 place-items-center rounded-full border border-border text-muted transition-colors hover:border-fg hover:text-fg motion-reduce:transition-none'

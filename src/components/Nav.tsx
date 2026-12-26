@@ -1,19 +1,15 @@
 /**
  * Nav
  *
- * Section menu in the left column, desktop only (on phones the sticky section headings do this
- * job). One item per group from sections.ts, with About first. The item for the section in view
+ * Section menu in the left column, desktop only (on phones PhoneNav does this job). One item per group from sections.ts, with About first. The item for the section in view
  * gets a longer white line; hovering an item does the same. Groups that hold several sections
  * list them as small links on one line under the group name.
  *
  * Exports: Nav
- * Uses: useActiveSection, sections.ts (groups, slug)
+ * Uses: useActiveSection, sections.ts (navItems, navIds, slug)
  */
 import { useActiveSection } from '../hooks/useActiveSection'
-import { groups, slug } from '../sections'
-
-const navItems = [{ id: 'about', title: 'About', sections: [] }, ...groups]
-const navIds = navItems.map((item) => item.id)
+import { navIds, navItems, slug } from '../sections'
 
 export function Nav() {
   const active = useActiveSection(navIds)

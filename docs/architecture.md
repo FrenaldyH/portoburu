@@ -182,9 +182,10 @@ Tab, and lets them jump past the header.
 | `ContactLinks.tsx` | Contact pills | none | CV first, then socials, then Email |
 | `CvMenu.tsx` | CV pill with a language menu | none | Popover API: the browser opens and closes it |
 | `CvPanel.tsx` | "No cookies" joke panel, large screens | `state` | Shown once; the choice is kept in `localStorage` |
-| `ContactFab.tsx` | Floating contact button, phones | `visible` | Appears when the contact pills scroll away |
+| `PhoneNav.tsx` | Section bar with progress line, phones | via hooks | Slides in when the contact pills scroll away |
+| `ContactFab.tsx` | Floating contact button, phones | via hook | Appears when the contact pills scroll away |
 | `ThemeToggle.tsx` | Dark/light button | none (`Header` holds `theme`) | Sets `data-theme` on `<html>` |
-| `CreatureMenu.tsx` | Creature button and menu | `picked` | One saved choice per theme; mouse devices only |
+| `CreatureMenu.tsx` | Creature button and menu | `picked` | One saved choice per theme |
 | `Creature.tsx` | The creature on a canvas | `fixed` | The loop stops when the mouse rests; swatting the fly |
 | `EmailPill.tsx` | Email pill | `copied` | Address in a CSS tooltip, so hovering never resizes the pill |
 | `About.tsx` | About text and skills | none | Heading visible on phones only |
@@ -260,15 +261,24 @@ Clicking calls `navigator.clipboard.writeText` and the tooltip says "Copied" for
 the browser refuses the clipboard, it falls back to a `mailto:` link. A visually hidden element
 with `role="status"` makes screen readers announce "Copied to clipboard".
 
-### The menus (`CvMenu`, `CreatureMenu`, `ContactFab`)
+### The menus (`CvMenu`, `CreatureMenu`, `ContactFab`, `PhoneNav`)
 
-All three use the browser's Popover API: `popoverTarget="cv-menu"` on a button opens the element with
+All four use the browser's Popover API: `popoverTarget="cv-menu"` on a button opens the element with
 that id and the `popover` attribute. For free, that gives closing with Esc or a click outside,
 keyboard focus returning to the button, and drawing above everything else.
 
-`ContactFab` appears when the contact pills leave the screen. An `IntersectionObserver` reports
-that. Its watched area is stretched far below the screen, so "not visible" can only mean "scrolled
+`ContactFab` and `PhoneNav` appear when the contact pills leave the screen. An
+`IntersectionObserver` in `useScrolledPast` reports that. Its watched area is stretched far below the screen, so "not visible" can only mean "scrolled
 past", even when the visitor jumps down with an #anchor link.
+
+The menus fade and grow in with CSS only (`index.css`). `@starting-style` supplies the values to
+start from, because an element that was not displayed has no earlier state to animate from.
+
+### The section bar (`PhoneNav`)
+
+Shows the section in view (`useActiveSection`, shared with `Nav`) and how far the page has been read.
+The line is one element scaled from 0 to 1 with `transform`. The browser can do that without
+recalculating the layout, which changing `width` on every scroll step would force.
 
 ### The themes (`ThemeToggle`)
 
@@ -302,6 +312,9 @@ then stops, so an idle page costs nothing.
 
 The canvas ignores the mouse, so it can never block a link. Swatting the fly works by comparing each
 click on the page with the fly's position. It returns five seconds later, once the mouse moves.
+
+On touch screens the finger replaces the mouse. Swatting listens to `pointerup`: when a touch turns
+into a scroll the browser sends `pointercancel` instead, so scrolling past the fly never counts.
 
 `CreatureMenu` lives in the sticky `Header`, but a sticky element forms its own layer, and a canvas
 inside it could not go behind the text of the rest of the page. `createPortal` therefore places the

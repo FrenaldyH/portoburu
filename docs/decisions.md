@@ -167,7 +167,8 @@ For how the code works, see [architecture.md](architecture.md).
 
 The name, menu, and contact links stay visible while the content scrolls, so a visitor can
 jump around and reach a contact link from anywhere. The pattern follows Brittany Chiang's
-portfolio. On phones the menu gives way to sticky section headings.
+portfolio. On phones a slim bar takes over
+the menu's job: current section, reading progress, and a menu to jump.
 
 ### Monochrome, with no accent color
 
@@ -204,7 +205,8 @@ was designed second.
 
 Requested as a playful touch: fireflies at night, a fly by day, because a programmer's site may have
 a bug to fix. The risk is annoying someone who came to read, so it stays behind the text, rests when
-the mouse rests, runs only with a mouse, and its menu offers "None". The butterfly is there for
+the mouse rests, and its menu offers "None". On phones it follows the finger, with three fireflies
+instead of five because the screen is small. The butterfly is there for
 people who do not like flies. Drawn on a canvas in about 200 lines; a library would add more code
 than that for the same effect.
 
