@@ -1,15 +1,17 @@
 /**
  * EmailPill
  *
- * Contact pill for the email address. It reads "Email" like the other pills; on mouse hover or
- * keyboard focus its label becomes the address itself. Clicking copies the address to the
- * clipboard and the label shows "Copied" for two seconds. Copying works for visitors without a
- * mail app, for whom a mailto: link does nothing; if the browser blocks the clipboard, it falls
- * back to opening the mail app. Touch screens have no hover, so a tap copies directly.
+ * Contact pill for the email address. On mouse hover or keyboard focus a tooltip above it shows the
+ * address. Clicking copies the address to the clipboard and the tooltip says "Copied" for two
+ * seconds. Copying works for visitors without a mail app, for whom a mailto: link does nothing; if
+ * the browser blocks the clipboard, it falls back to opening the mail app. Touch screens have no
+ * hover, so a tap copies directly.
  *
- * The label swap is pure CSS (group-hover / group-focus-visible); only the "Copied" state uses
- * React state. A visually hidden status line lets screen readers announce "Copied to clipboard".
- * The pill widens while it shows the address; it is the last pill, so nothing after it moves.
+ * The pill must keep its size on hover. An earlier version swapped the label for the address: the
+ * wider pill wrapped to the next line, left the mouse, shrank back, and flickered in a loop. The
+ * tooltip is absolutely positioned and ignores the mouse, so it cannot move anything.
+ *
+ * A visually hidden status line lets screen readers announce "Copied to clipboard".
  *
  * Exports: EmailPill({ email })
  * Uses: classes.ts (pillClass)
@@ -31,25 +33,21 @@ export function EmailPill({ email }: { email: string }) {
   }
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={`Copy email address ${email}`}
-        className={`group/email ${pillClass}`}
-      >
-        {copied ? (
-          'Copied'
-        ) : (
-          <>
-            <span className="group-hover/email:hidden group-focus-visible/email:hidden">Email</span>
-            <span className="hidden group-hover/email:inline group-focus-visible/email:inline">{email}</span>
-          </>
-        )}
+    <span className="group/email relative inline-block">
+      <button type="button" onClick={copy} aria-label={`Copy email address ${email}`} className={pillClass}>
+        Email
       </button>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded border border-border bg-surface px-2 py-1 whitespace-nowrap text-fg group-hover/email:block group-has-focus-visible/email:block ${
+          copied ? 'block' : 'hidden'
+        }`}
+      >
+        {copied ? 'Copied' : email}
+      </span>
       <span role="status" className="sr-only">
         {copied ? 'Copied to clipboard' : ''}
       </span>
-    </>
+    </span>
   )
 }
