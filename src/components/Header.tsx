@@ -5,6 +5,9 @@
  * education and location, the section menu, and the contact pills. On large screens it stays in place (sticky) while the
  * right column scrolls; on phones it sits at the top of the page.
  *
+ * On phones and tablets the two buttons stay in the top right corner of the screen, above PhoneNav,
+ * whose bar slides in behind them. They are the same buttons, so there is only one state.
+ *
  * Holds the current theme, which index.html may already have set on <html> from the saved choice.
  *
  * Exports: Header
@@ -30,7 +33,7 @@ export function Header() {
               {profile.name}
             </a>
           </h1>
-          <div className="flex gap-2">
+          <div className="fixed top-1.5 right-4 z-40 flex gap-2 md:right-10 lg:static">
             <CreatureMenu theme={theme} />
             <ThemeToggle theme={theme} onChange={setTheme} />
           </div>

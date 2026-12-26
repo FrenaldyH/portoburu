@@ -230,7 +230,8 @@ is always there. The panel never blocks the page and shows once.
 ### A floating contact button on phones only
 
 On large screens the contact links never leave the screen, so a floating button would repeat them.
-On phones they scroll away, and the button brings them back.
+On phones they scroll away, and the button brings them back. It says "CV & links" in words, because
+no icon stands for a CV, email, and social profiles at once.
 
 ### Motion
 

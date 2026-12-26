@@ -11,7 +11,7 @@
  *              right after a dash, and the word joiner forbids that, so "2024 – Present"
  *              never splits across two lines.
  *   about      one string per paragraph; keep it short
- *   socials    contact pills, in this order, between the CV pill and the Email pill
+ *   socials    contact links, in this order, after the CV and Email; most useful to a recruiter first
  *   cv         one PDF per language, in menu order; refresh the files with `pnpm cv`
  *   skills     plain list, no percentages or skill bars
  *
@@ -30,8 +30,8 @@ export const profile: Profile = {
   ],
   email: 'frenaldyh@gmail.com',
   socials: [
-    { label: 'GitHub', url: 'https://github.com/FrenaldyH' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/frenaldyh/' },
+    { label: 'GitHub', url: 'https://github.com/FrenaldyH' },
     { label: 'Codeforces', url: 'https://codeforces.com/profile/FrenH' },
     { label: 'YouTube', url: 'https://www.youtube.com/@Frenaldyh' },
   ],

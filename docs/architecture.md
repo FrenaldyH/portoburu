@@ -179,10 +179,10 @@ Tab, and lets them jump past the header.
 | `App.tsx` | Page layout | none | Never changes when content is added |
 | `Header.tsx` | Left column | none | Name doubles as a "back to top" link (`href="#"`) |
 | `Nav.tsx` | Section menu | via hook | Built from `groups`, so new groups appear automatically |
-| `ContactLinks.tsx` | Contact pills | none | CV first, then socials, then Email |
+| `ContactLinks.tsx` | Contact pills | none | CV, Email, then socials; `ContactFab` uses the same order |
 | `CvMenu.tsx` | CV pill with a language menu | none | Popover API: the browser opens and closes it |
 | `CvPanel.tsx` | "No cookies" joke panel, large screens | `state` | Shown once; the choice is kept in `localStorage` |
-| `PhoneNav.tsx` | Section bar with progress line, phones | via hooks | Slides in when the contact pills scroll away |
+| `PhoneNav.tsx` | Section bar with progress line, phones | `visible` | Slides in as soon as the page is scrolled |
 | `ContactFab.tsx` | Floating contact button, phones | via hook | Appears when the contact pills scroll away |
 | `ThemeToggle.tsx` | Dark/light button | none (`Header` holds `theme`) | Sets `data-theme` on `<html>` |
 | `CreatureMenu.tsx` | Creature button and menu | `picked` | One saved choice per theme |
@@ -267,8 +267,8 @@ All four use the browser's Popover API: `popoverTarget="cv-menu"` on a button op
 that id and the `popover` attribute. For free, that gives closing with Esc or a click outside,
 keyboard focus returning to the button, and drawing above everything else.
 
-`ContactFab` and `PhoneNav` appear when the contact pills leave the screen. An
-`IntersectionObserver` in `useScrolledPast` reports that. Its watched area is stretched far below the screen, so "not visible" can only mean "scrolled
+`ContactFab` appears when the contact pills leave the screen. An `IntersectionObserver` in
+`useScrolledPast` reports that. Its watched area is stretched far below the screen, so "not visible" can only mean "scrolled
 past", even when the visitor jumps down with an #anchor link.
 
 The menus fade and grow in with CSS only (`index.css`). `@starting-style` supplies the values to

@@ -1,9 +1,9 @@
 /**
  * ContactLinks
  *
- * Contact pills at the bottom of the left column: the CV menu first (what recruiters look for),
- * then every entry of profile.socials in order, then the Email pill. External links open in a new tab. To add or reorder links, edit
- * `socials` in src/data/profile.ts. ContactFab watches the id "contact" to know when this list has
+ * Contact pills at the bottom of the left column, in the order a recruiter needs them: the CV menu,
+ * the Email pill, then every entry of profile.socials. External links open in a new tab. To add or
+ * reorder links, edit `socials` in src/data/profile.ts. ContactFab uses the same order and watches the id "contact" to know when this list has
  * scrolled out of view.
  *
  * Exports: ContactLinks
@@ -20,6 +20,9 @@ export function ContactLinks() {
       <li>
         <CvMenu />
       </li>
+      <li>
+        <EmailPill email={profile.email} />
+      </li>
       {profile.socials.map((social) => (
         <li key={social.url}>
           <a href={social.url} target="_blank" rel="noreferrer" className={pillClass}>
@@ -27,9 +30,6 @@ export function ContactLinks() {
           </a>
         </li>
       ))}
-      <li>
-        <EmailPill email={profile.email} />
-      </li>
     </ul>
   )
 }

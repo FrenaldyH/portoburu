@@ -95,13 +95,13 @@
 }
 
 .menu-top {
-  inset: 3.5rem auto auto 1rem;
+  inset: 4rem auto auto 1rem;
   margin: 0;
   transform-origin: top left;
 }
 
 .fab-cross,
-.fab:has(+ :popover-open) .fab-bubble {
+.fab:has(+ :popover-open) .fab-card {
   opacity: 0;
   rotate: -90deg;
 }

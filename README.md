@@ -42,7 +42,7 @@ src/
   photos.ts             album(): turns a photo folder into a list of images
   data/                 THE CONTENT: this is the folder you edit
   components/           UI pieces, one job per file
-  hooks/                useActiveSection (current section), useScrolledPast (when the phone bar and button appear)
+  hooks/                useActiveSection (current section), useScrolledPast (when the phone button appears)
   assets/photos/        photos, one folder per activity
   assets/dust/          the background dot tiles
   assets/leaves.svg     plant shadow of the light theme
