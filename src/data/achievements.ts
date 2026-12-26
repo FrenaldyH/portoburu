@@ -10,6 +10,7 @@
  *               and the Regional opening at BINUS University, 28 to 30 Nov 2026. Both are cropped
  *               to landscape so they fill the 4:3 photo frame instead of losing top and bottom.
  *   Codeforces  official API (user.info, user.rating), Nov 2026: Specialist since Jun 2025, max 1415
+ *   NPC   CV (Google Doc), Dec 2026
  *   BPI   LinkedIn, Honors & Awards; photos in src/assets/photos/AMN (Asrama Mahasiswa Nusantara)
  *
  * When the Regional results are out, add the final rank to the ICPC entry's `description` and one
@@ -37,7 +38,7 @@ export const achievements: Experience[] = [
     role: 'Specialist, max rating 1415',
     org: 'Codeforces (handle FrenH)',
     period: 'Jun 2025',
-    description: 'Reached the Specialist rank in June 2025; 67 rated contests, current rating 1410.',
+    description: 'Reached the Specialist rank in June 2025; 67 rated contests.',
     link: 'https://codeforces.com/profile/FrenH',
   },
   {
@@ -45,5 +46,10 @@ export const achievements: Experience[] = [
     org: 'Beasiswa Pendidikan Indonesia (BPI)',
     period: '2024',
     photos: album('AMN', 'Asrama Mahasiswa Nusantara scholarship community in Surabaya'),
+  },
+  {
+    role: 'Finalist, Competitive Programming',
+    org: 'Schematics National Programming Contest (NPC)',
+    period: '2024',
   },
 ]

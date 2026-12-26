@@ -19,7 +19,7 @@ export const organizations: Experience[] = [
   {
     role: 'Staff, Research & Technology',
     org: 'Himpunan Mahasiswa Teknik Computer-Informatika (HMTC) ITS',
-    period: 'Mar 2026 – Present',
+    period: 'Mar 2026 – Dec 2026',
     highlights: ['Chaired Bluecamp, a scientific workshop for 85 participants and 13 speakers.'],
     photos: album('organization/hmtc', 'HMTC members group photo'),
   },

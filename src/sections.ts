@@ -2,8 +2,8 @@
  * Sections
  *
  * The outline of the page. The order of `sections` is the order on the page and in the left
- * menu. Sections that share a `group` share one menu item (e.g. "Experience" holds Teaching &
- * Lab, Organizations, and Committees).
+ * menu. Sections that share a `group` share one menu item (e.g. "Experience" holds Work, Teaching
+ * & Lab, Organizations, and Committees).
  *
  * `kind` picks the layout and works like a tagged union in C (a struct with an enum tag plus a
  * union): it tells TypeScript which item type `items` must hold.
@@ -30,6 +30,7 @@ import { organizations } from './data/organizations'
 import { projects } from './data/projects'
 import { teaching } from './data/teaching'
 import { traveling } from './data/traveling'
+import { work } from './data/work'
 import type { Experience, Project, Trip } from './types'
 
 export type Section =
@@ -47,6 +48,7 @@ export const sections: Section[] = [
   { group: 'Projects', title: 'Projects', kind: 'project', items: projects },
   { group: 'Achievements', title: 'Competitions & Scholarships', kind: 'experience', items: achievements },
   { group: 'Achievements', title: 'Certifications', kind: 'experience', items: certifications },
+  { group: 'Experience', title: 'Work', kind: 'experience', items: work },
   { group: 'Experience', title: 'Teaching & Lab', kind: 'experience', items: teaching },
   { group: 'Experience', title: 'Organizations', kind: 'experience', items: organizations },
   { group: 'Experience', title: 'Committees', kind: 'experience', items: committees },
