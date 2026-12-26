@@ -5,7 +5,7 @@
  * 2. Design tokens in @theme. Tailwind turns each token into utilities, e.g.
  *    --color-muted -> text-muted, bg-muted, border-muted.
  *      --color-bg       #000000  page background
- *      --color-surface  #0a0a0a  hover row and card background
+ *      --color-surface  #0a0a0a  menus, panels, and photo frames (solid)
  *      --color-border   #1f1f1f  1px hairline borders
  *      --color-fg       #ededed  primary text
  *      --color-muted    #a1a1a1  secondary text
@@ -13,7 +13,8 @@
  *      --font-sans, --font-mono  Geist and Geist Mono (loaded in index.html)
  *    These are the dark theme. [data-theme='light'] on <html> (set by ThemeToggle) replaces the
  *    values, and every utility follows. Keep text colors at a contrast of 4.5 or more against
- *    both bg and surface.
+ *    both bg and surface. Hover highlights use bg-fg/4 instead of bg-surface: the same shade, but
+ *    see-through, so the creatures and dust behind the text stay visible.
  * 3. Base styles: native controls and scrollbars that match the theme, smooth jumps to #anchors (unless the
  *    visitor asked their OS for reduced motion), no page scroll behind an open photo viewer,
  *    and a clear focus ring for keyboard users (always white in the photo viewer, which is black

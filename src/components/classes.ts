@@ -15,7 +15,7 @@
  *   menuItemClass      one link in such a menu, at least 44px tall so it is easy to tap
  */
 export const pillClass =
-  'inline-block rounded-full border border-border px-3 py-1.5 text-fg transition-colors hover:border-fg hover:bg-surface motion-reduce:transition-none'
+  'inline-block rounded-full border border-border px-3 py-1.5 text-fg transition-colors hover:border-fg hover:bg-fg/4 motion-reduce:transition-none'
 
 export const tagClass =
   'rounded-full border border-border px-2 py-0.5 font-mono text-[11px] text-muted transition-colors hover:border-subtle hover:text-fg motion-reduce:transition-none'

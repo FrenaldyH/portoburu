@@ -16,7 +16,7 @@ export function TripCard({ trip }: { trip: Trip }) {
     .join(' · ')
 
   return (
-    <li className="rounded-lg p-2 transition-colors hover:bg-surface motion-reduce:transition-none">
+    <li className="rounded-lg p-2 transition-colors hover:bg-fg/4 motion-reduce:transition-none">
       <PhotoStack photos={trip.photos} frame="aspect-[4/5] w-full" />
       <h4 className="mt-3 text-sm font-medium text-fg">{trip.place}</h4>
       <p className="mt-1 font-mono text-xs text-subtle">{details}</p>

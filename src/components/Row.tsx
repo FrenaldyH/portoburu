@@ -40,7 +40,7 @@ export function Row({ index, title, subtitle, meta, description, highlights, tag
 
   return (
     <li
-      className={`-mx-3 grid grid-cols-[1.75rem_1fr] gap-x-3 rounded-lg p-3 transition-colors hover:bg-surface motion-reduce:transition-none ${
+      className={`-mx-3 grid grid-cols-[1.75rem_1fr] gap-x-3 rounded-lg p-3 transition-colors hover:bg-fg/4 motion-reduce:transition-none ${
         hasPhotos ? 'sm:grid-cols-[1.75rem_1fr_10.5rem] xl:grid-cols-[1.75rem_1fr_13rem]' : 'sm:grid-cols-[1.75rem_1fr_auto]'
       }`}
     >
