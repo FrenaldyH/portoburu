@@ -200,6 +200,20 @@ light theme is one click away and remembered. Cost: visitors whose device is set
 once. Alternative: follow the device setting; most people would then first meet the version that
 was designed second.
 
+### A creature that follows the mouse, with an off switch
+
+Requested as a playful touch: fireflies at night, a fly by day, because a programmer's site may have
+a bug to fix. The risk is annoying someone who came to read, so it stays behind the text, rests when
+the mouse rests, runs only with a mouse, and its menu offers "None". The butterfly is there for
+people who do not like flies. Drawn on a canvas in about 200 lines; a library would add more code
+than that for the same effect.
+
+### A plant shadow in the light theme
+
+Plain white looked empty next to the dark theme with its dust and light. One faint, still shadow
+in a corner adds depth without adding anything to read. Cost: it is the one place where the
+background has a color.
+
 ### The CV as PDF files, not a link to the Google Doc
 
 The document has working tabs and a phone number that do not belong on a public site. The PDFs are
@@ -219,7 +233,8 @@ On phones they scroll away, and the button brings them back.
 ### Motion
 
 Transitions only respond to the visitor (hover, click), last 150 to 300 ms, and every one has a
-`motion-reduce:` counterpart. Nothing animates on its own while the page is idle.
+`motion-reduce:` counterpart. Nothing animates on its own while the page is idle:
+the cursor creature moves only while the mouse does and stops a few seconds later.
 
 ## Left out on purpose
 

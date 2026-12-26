@@ -12,7 +12,13 @@
  * Spotlight: a faint white light centered on the mouse, drawn by the .spotlight element that
  * components/Spotlight.tsx renders and keeps in sync with the mouse position.
  *
+ * Leaves (light theme only): the blurred shadow of a plant and a little warm sunlight in the top
+ * right corner, so the white page is not empty. Drawn by html::before from assets/leaves.svg and
+ * never animated. Fixed to the screen on large screens; on phones it scrolls away with the header,
+ * because the sticky section headings there have a solid background that would cut through it. Keep it faint: text scrolls over it.
+ *
  * Tuning knobs (in :root)
+ *   --leaves                  strength of the plant shadow and sunlight, 0 to 1 (light theme)
  *   --dust-near, --dust-far   0 hides a layer, 1 shows the dots at full brightness
  *   --spot-strength           0.03 = barely there, 0.08 = clearly visible
  *   --spot-color              light in the dark theme, a soft shadow in the light theme
@@ -39,6 +45,7 @@
   --dust-far: 0.25;
   --spot-strength: 0.035;
   --spot-color: 0 0 0;
+  --leaves: 1;
 }
 
 body {
@@ -78,6 +85,24 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::before {
     position: absolute;
+  }
+}
+
+:root[data-theme="light"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -30;
+  pointer-events: none;
+  background:
+    url("./assets/leaves.svg") top right / clamp(260px, 44vw, 720px) auto no-repeat,
+    radial-gradient(circle at 100% 0, rgb(255 205 110 / 0.17), transparent min(60vw, 900px));
+  opacity: var(--leaves);
+}
+
+@media (min-width: 64rem) {
+  :root[data-theme="light"]::before {
+    position: fixed;
   }
 }
 

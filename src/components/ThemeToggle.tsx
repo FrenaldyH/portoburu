@@ -7,20 +7,23 @@
  * before the first paint, so a returning visitor sees no flash of the other theme.
  * The icon shows the theme you would switch to.
  *
+ * Props: theme, the current theme; onChange, called with the new one. Header holds the state because
+ * CreatureMenu needs the theme too.
+ *
  * Exports: ThemeToggle
- * Uses: storage.ts
+ * Uses: storage.ts, classes.ts (roundButtonClass)
  */
-import { useState } from 'react'
 import { saveSetting } from '../storage'
+import type { Theme } from '../types'
+import { roundButtonClass } from './classes'
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+export function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (theme: Theme) => void }) {
   const next = theme === 'light' ? 'dark' : 'light'
 
   function toggle() {
     document.documentElement.dataset.theme = next
     saveSetting('theme', next)
-    setTheme(next)
+    onChange(next)
   }
 
   return (
@@ -29,7 +32,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      className="grid size-11 shrink-0 place-items-center rounded-full border border-border text-muted transition-colors hover:border-fg hover:text-fg motion-reduce:transition-none"
+      className={`grid ${roundButtonClass}`}
     >
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="size-5" aria-hidden="true">
         {next === 'light' ? (

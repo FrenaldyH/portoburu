@@ -6,7 +6,7 @@
  * normally and simply forgets the setting.
  *
  * Keys in use: 'theme' ('light' or 'dark', also read by the script in index.html) and
- * 'cv-panel' ('closed').
+ * 'cv-panel' ('closed'), 'creature-dark' and 'creature-light' (a Choice from creatures.ts).
  *
  * Exports: readSetting(key), saveSetting(key, value)
  */

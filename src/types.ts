@@ -1,7 +1,7 @@
 /**
  * Types
  *
- * The shape of every data file in src/data. Like a C header: if a data file has a wrong
+ * The shape of every data file in src/data, plus Theme. Like a C header: if a data file has a wrong
  * or missing field, `pnpm build` fails. A `?` after a field name means it is optional.
  *
  * Image       src, alt
@@ -19,7 +19,10 @@
  *             One shape for organizations, committees, teaching, achievements, and
  *             certifications; period is e.g. 'Aug 2024 – Present'; highlights are concrete
  *             results, ideally with numbers.
+ * Theme       'dark' or 'light', the current color theme (ThemeToggle, CreatureMenu).
  */
+
+export type Theme = 'dark' | 'light'
 
 export type Image = {
   src: string

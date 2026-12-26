@@ -207,6 +207,9 @@ in `profile.ts`. To regenerate it, follow the four steps at the top of
 |---|---|---|
 | Dust brightness | `src/background.css`, `:root` | `--dust-near`, `--dust-far`: 0 hides a layer, 1 is full brightness |
 | Mouse spotlight | `src/background.css`, `:root` | `--spot-strength`: 0.03 barely there, 0.08 clearly visible |
+| Plant shadow (light theme) | `src/background.css`, `:root[data-theme="light"]` | `--leaves`: 0 hides it, 1 is full strength |
+| Fireflies, fly, butterfly | `src/creatures.ts`, `settings` and `GLOW` | `count` how many, `pull` how closely they follow, `GLOW` firefly brightness |
+| Time until the fly returns | `src/components/Creature.tsx` | `RETURN_DELAY`, in milliseconds |
 | Dark theme colors, fonts | `src/index.css`, `@theme` | `--color-*`, `--font-*` |
 | Light theme colors | `src/index.css`, `:root[data-theme="light"]` | The same `--color-*` names. Keep text at a contrast of 4.5 or more |
 

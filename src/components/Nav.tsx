@@ -28,7 +28,7 @@ export function Nav() {
               <a
                 href={`#${item.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className="group flex items-center gap-4 py-1.5"
+                className="group flex w-fit items-center gap-4 py-1.5"
               >
                 <span
                   className={`h-px transition-all motion-reduce:transition-none ${

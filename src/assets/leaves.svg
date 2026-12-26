@@ -1,0 +1,52 @@
+<!--
+  Blurred plant shadow for the light theme, painted in the top right corner by src/background.css.
+  Three stems with paired copies of one leaf. Softness: stdDeviation. Darkness: the group opacity.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620">
+  <defs>
+    <path id="leaf" d="M0 0C28 -30 74 -30 118 0C74 24 28 22 0 0Z"/>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <g fill="#3d4a2c" opacity="0.075" filter="url(#soft)">
+    <path d="M760 -30 L693 -3 L629 30 L568 68 L511 111 L457 159 L408 212 L364 269 L324 329" fill="none" stroke="#3d4a2c" stroke-width="5"/>
+    <use href="#leaf" transform="translate(629 30) rotate(102) scale(1.09)"/>
+    <use href="#leaf" transform="translate(629 30) rotate(194) scale(1.09)"/>
+    <use href="#leaf" transform="translate(568 68) rotate(99) scale(1.02)"/>
+    <use href="#leaf" transform="translate(568 68) rotate(187) scale(1.02)"/>
+    <use href="#leaf" transform="translate(511 111) rotate(96) scale(0.96)"/>
+    <use href="#leaf" transform="translate(511 111) rotate(180) scale(0.96)"/>
+    <use href="#leaf" transform="translate(457 159) rotate(93) scale(0.89)"/>
+    <use href="#leaf" transform="translate(457 159) rotate(173) scale(0.89)"/>
+    <use href="#leaf" transform="translate(408 212) rotate(90) scale(0.83)"/>
+    <use href="#leaf" transform="translate(408 212) rotate(166) scale(0.83)"/>
+    <use href="#leaf" transform="translate(364 269) rotate(87) scale(0.76)"/>
+    <use href="#leaf" transform="translate(364 269) rotate(159) scale(0.76)"/>
+    <use href="#leaf" transform="translate(324 329) rotate(84) scale(0.70)"/>
+    <use href="#leaf" transform="translate(324 329) rotate(152) scale(0.70)"/>
+    <use href="#leaf" transform="translate(324 329) rotate(118) scale(0.69)"/>
+    <path d="M790 60 L736 105 L688 155 L645 211 L608 270 L577 333 L553 399 L536 466" fill="none" stroke="#3d4a2c" stroke-width="5"/>
+    <use href="#leaf" transform="translate(688 155) rotate(82) scale(0.94)"/>
+    <use href="#leaf" transform="translate(688 155) rotate(174) scale(0.94)"/>
+    <use href="#leaf" transform="translate(645 211) rotate(78) scale(0.87)"/>
+    <use href="#leaf" transform="translate(645 211) rotate(166) scale(0.87)"/>
+    <use href="#leaf" transform="translate(608 270) rotate(74) scale(0.81)"/>
+    <use href="#leaf" transform="translate(608 270) rotate(158) scale(0.81)"/>
+    <use href="#leaf" transform="translate(577 333) rotate(70) scale(0.74)"/>
+    <use href="#leaf" transform="translate(577 333) rotate(150) scale(0.74)"/>
+    <use href="#leaf" transform="translate(553 399) rotate(66) scale(0.68)"/>
+    <use href="#leaf" transform="translate(553 399) rotate(142) scale(0.68)"/>
+    <use href="#leaf" transform="translate(536 466) rotate(62) scale(0.61)"/>
+    <use href="#leaf" transform="translate(536 466) rotate(134) scale(0.61)"/>
+    <use href="#leaf" transform="translate(536 466) rotate(98) scale(0.60)"/>
+    <path d="M600 -60 L560 -13 L526 39 L499 95 L479 154 L466 214" fill="none" stroke="#3d4a2c" stroke-width="5"/>
+    <use href="#leaf" transform="translate(526 39) rotate(70) scale(0.73)"/>
+    <use href="#leaf" transform="translate(526 39) rotate(162) scale(0.73)"/>
+    <use href="#leaf" transform="translate(499 95) rotate(65) scale(0.66)"/>
+    <use href="#leaf" transform="translate(499 95) rotate(153) scale(0.66)"/>
+    <use href="#leaf" transform="translate(479 154) rotate(60) scale(0.58)"/>
+    <use href="#leaf" transform="translate(479 154) rotate(144) scale(0.58)"/>
+    <use href="#leaf" transform="translate(466 214) rotate(55) scale(0.51)"/>
+    <use href="#leaf" transform="translate(466 214) rotate(135) scale(0.51)"/>
+    <use href="#leaf" transform="translate(466 214) rotate(95) scale(0.48)"/>
+  </g>
+</svg>

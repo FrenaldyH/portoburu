@@ -19,7 +19,7 @@
  *    and a clear focus ring for keyboard users (always white in the photo viewer, which is black
  *    in both themes).
  * 4. Popup menu positions: .menu-corner sits above the floating contact button; .menu-above is
- *    anchored to the button that opened it. Browsers without anchor positioning show that menu in
+ *    anchored to the button that opened it, and opens below it when there is no room above. Browsers without anchor positioning show that menu in
  *    the middle of the screen, which still works.
  */
 @import "tailwindcss";
@@ -43,7 +43,7 @@
   --color-border: #e5e5e5;
   --color-fg: #171717;
   --color-muted: #525252;
-  --color-subtle: #6b6b6b;
+  --color-subtle: #666666;
 }
 
 @layer base {
@@ -93,6 +93,6 @@
     inset: auto;
     margin: 0 0 0.5rem;
     position-area: top span-right;
-    position-try-fallbacks: flip-inline;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
   }
 }

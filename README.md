@@ -38,14 +38,16 @@ src/
   App.tsx               layout: sticky header on the left, content on the right
   sections.ts           page outline: which data, in which order, with which layout
   types.ts              the shape of every data file
+  creatures.ts          the fireflies, fly, and butterfly: movement and drawing
   photos.ts             album(): turns a photo folder into a list of images
   data/                 THE CONTENT: this is the folder you edit
   components/           UI pieces, one job per file
   hooks/                useActiveSection: which menu item is highlighted
   assets/photos/        photos, one folder per activity
   assets/dust/          the background dot tiles
+  assets/leaves.svg     plant shadow of the light theme
   index.css             design tokens (colors, fonts) and base styles
-  background.css        dust parallax and mouse spotlight
+  background.css        dust parallax, plant shadow, and mouse spotlight
 docs/
   guide.md              operating manual
   architecture.md       how the code works

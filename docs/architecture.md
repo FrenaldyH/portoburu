@@ -122,7 +122,8 @@ Each file starts with a header comment; read it first, then the code.
    `ContactLinks.tsx` → `EmailPill.tsx`, then `About.tsx`: the left column.
 10. `src/photos.ts`: how photo folders become image lists.
 11. `src/index.css`, `src/background.css`, `src/components/Spotlight.tsx`: styling and the
-    background effects.
+    background effects. Then `src/creatures.ts` → `CreatureMenu.tsx` → `Creature.tsx`: the animal
+    that follows the mouse.
 12. `scripts/optimize-photos.sh`: the photo pipeline.
 
 ## Data, types, and the page outline
@@ -182,7 +183,9 @@ Tab, and lets them jump past the header.
 | `CvMenu.tsx` | CV pill with a language menu | none | Popover API: the browser opens and closes it |
 | `CvPanel.tsx` | "No cookies" joke panel, large screens | `state` | Shown once; the choice is kept in `localStorage` |
 | `ContactFab.tsx` | Floating contact button, phones | `visible` | Appears when the contact pills scroll away |
-| `ThemeToggle.tsx` | Dark/light button | `theme` | Sets `data-theme` on `<html>` |
+| `ThemeToggle.tsx` | Dark/light button | none (`Header` holds `theme`) | Sets `data-theme` on `<html>` |
+| `CreatureMenu.tsx` | Creature button and menu | `picked` | One saved choice per theme; mouse devices only |
+| `Creature.tsx` | The creature on a canvas | `fixed` | The loop stops when the mouse rests; swatting the fly |
 | `EmailPill.tsx` | Email pill | `copied` | Address in a CSS tooltip, so hovering never resizes the pill |
 | `About.tsx` | About text and skills | none | Heading visible on phones only |
 | `GroupSection.tsx` | One group | none | Subheadings and anchors only when a group has several sections |
@@ -257,9 +260,9 @@ Clicking calls `navigator.clipboard.writeText` and the tooltip says "Copied" for
 the browser refuses the clipboard, it falls back to a `mailto:` link. A visually hidden element
 with `role="status"` makes screen readers announce "Copied to clipboard".
 
-### The menus (`CvMenu`, `ContactFab`)
+### The menus (`CvMenu`, `CreatureMenu`, `ContactFab`)
 
-Both use the browser's Popover API: `popoverTarget="cv-menu"` on a button opens the element with
+All three use the browser's Popover API: `popoverTarget="cv-menu"` on a button opens the element with
 that id and the `popover` attribute. For free, that gives closing with Esc or a click outside,
 keyboard focus returning to the button, and drawing above everything else.
 
@@ -285,6 +288,30 @@ A `pointermove` listener writes the mouse position into two CSS variables on `<h
 position in React state would redraw the component around 60 times a second; CSS variables
 update the paint without React being involved at all. It is hidden on touch devices and for
 visitors who prefer reduced motion.
+
+### The cursor creature (`CreatureMenu`, `Creature`, `creatures.ts`)
+
+A `<canvas>` as large as the screen sits behind the text. While the mouse moves, a
+`requestAnimationFrame` loop runs once per screen refresh: `step` moves each creature a little and
+`draw` paints it again. The movement works like a spring: the further a creature is from its target
+(a point circling the mouse), the harder it is pulled, and `drag` slows it down. That is what makes
+it lag behind and overshoot like something alive.
+
+When the mouse rests for 2.5 seconds, `rest` rises from 0 to 1 and the creature settles. The loop
+then stops, so an idle page costs nothing.
+
+The canvas ignores the mouse, so it can never block a link. Swatting the fly works by comparing each
+click on the page with the fly's position. It returns five seconds later, once the mouse moves.
+
+`CreatureMenu` lives in the sticky `Header`, but a sticky element forms its own layer, and a canvas
+inside it could not go behind the text of the rest of the page. `createPortal` therefore places the
+canvas directly in `<body>`.
+
+### The plant shadow (`background.css`)
+
+In the light theme `html::before` paints `assets/leaves.svg`, a blurred plant shadow, and a little
+warm light in the top right corner. It is a still picture. On large screens it stays in place while
+the page scrolls; on phones it scrolls away.
 
 ### The dust parallax (`background.css`)
 
@@ -317,8 +344,8 @@ not degrade with repeated runs.
 - A skip link, and a visible focus ring for keyboard users (`:focus-visible` in `index.css`).
 - `aria-current` on the active menu item.
 - `alt` is a required field of `Image`, so a photo without a description fails the build.
-- Every transition has a `motion-reduce:` counterpart, and the spotlight and parallax switch off
-  for reduced motion.
+- Every transition has a `motion-reduce:` counterpart, and the spotlight, the creature, and the
+  parallax switch off for reduced motion.
 - `role="status"` for the copy confirmation, so it is announced, not just shown.
 
 ## Extending the code

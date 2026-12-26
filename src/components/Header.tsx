@@ -1,19 +1,26 @@
 /**
  * Header
  *
- * Left column of the page: name (also a "back to top" link), theme button, tagline, education and location,
- * the section menu, and the contact pills. On large screens it stays in place (sticky) while the
+ * Left column of the page: name (also a "back to top" link), theme and creature buttons, tagline,
+ * education and location, the section menu, and the contact pills. On large screens it stays in place (sticky) while the
  * right column scrolls; on phones it sits at the top of the page.
  *
+ * Holds the current theme, which index.html may already have set on <html> from the saved choice.
+ *
  * Exports: Header
- * Uses: Nav, ContactLinks, ThemeToggle, data/profile
+ * Uses: Nav, ContactLinks, ThemeToggle, CreatureMenu, data/profile
  */
+import { useState } from 'react'
 import { profile } from '../data/profile'
 import { ContactLinks } from './ContactLinks'
+import { CreatureMenu } from './CreatureMenu'
 import { Nav } from './Nav'
 import { ThemeToggle } from './ThemeToggle'
+import type { Theme } from '../types'
 
 export function Header() {
+  const [theme, setTheme] = useState<Theme>(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+
   return (
     <header className="pt-16 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:py-12">
       <div>
@@ -23,7 +30,10 @@ export function Header() {
               {profile.name}
             </a>
           </h1>
-          <ThemeToggle />
+          <div className="flex gap-2">
+            <CreatureMenu theme={theme} />
+            <ThemeToggle theme={theme} onChange={setTheme} />
+          </div>
         </div>
         <p className="mt-4 max-w-sm text-lg leading-snug text-muted">{profile.tagline}</p>
         <p className="mt-4 font-mono text-xs leading-relaxed text-subtle">
