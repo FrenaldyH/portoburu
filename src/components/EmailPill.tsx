@@ -1,53 +1,51 @@
 /**
  * EmailPill
  *
- * Contact pill for the email address. On mouse hover or keyboard focus a tooltip above it shows the
- * address. Clicking copies the address to the clipboard and the tooltip says "Copied" for two
- * seconds. Copying works for visitors without a mail app, for whom a mailto: link does nothing; if
- * the browser blocks the clipboard, it falls back to opening the mail app. Touch screens have no
- * hover, so a tap copies directly.
+ * "Email" contact pill that opens a small menu: the address, "Copy address", and "Open mail app".
+ * Both actions are spelled out because people expect different things from an email button, and a
+ * mailto: link does nothing for visitors without a mail app. The address itself is plain text, so
+ * it can also be selected by hand if the browser blocks the clipboard.
  *
- * The pill must keep its size on hover. An earlier version swapped the label for the address: the
- * wider pill wrapped to the next line, left the mouse, shrank back, and flickered in a loop. The
- * tooltip is absolutely positioned and ignores the mouse, so it cannot move anything.
- *
- * A visually hidden status line lets screen readers announce "Copied to clipboard".
+ * After copying, the button says "Copied" for two seconds and the menu stays open so the visitor
+ * sees it. A visually hidden status line lets screen readers announce it.
+ * The menu uses the Popover API, like CvMenu.
  *
  * Exports: EmailPill({ email })
- * Uses: classes.ts (pillClass)
+ * Uses: classes.ts (pillClass, menuClass, menuItemClass)
  */
 import { useState } from 'react'
-import { pillClass } from './classes'
+import { menuClass, menuItemClass, pillClass } from './classes'
 
 export function EmailPill({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false)
+  const [label, setLabel] = useState('Copy address')
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setLabel('Copied ✓')
     } catch {
-      window.location.href = `mailto:${email}`
+      setLabel('Copy failed')
     }
+    setTimeout(() => setLabel('Copy address'), 2000)
   }
 
   return (
-    <span className="group/email relative inline-block">
-      <button type="button" onClick={copy} aria-label={`Copy email address ${email}`} className={pillClass}>
+    <>
+      <button type="button" popoverTarget="email-menu" className={pillClass}>
         Email
       </button>
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded border border-border bg-surface px-2 py-1 whitespace-nowrap text-fg group-hover/email:block group-has-focus-visible/email:block ${
-          copied ? 'block' : 'hidden'
-        }`}
-      >
-        {copied ? 'Copied' : email}
-      </span>
-      <span role="status" className="sr-only">
-        {copied ? 'Copied to clipboard' : ''}
-      </span>
-    </span>
+      <div id="email-menu" popover="auto" role="group" aria-label="Email" className={`menu-above ${menuClass}`}>
+        <p className="border-b border-border px-3 py-2.5 text-muted select-all">{email}</p>
+        <button type="button" onClick={copy} className={`${menuItemClass} w-full`}>
+          {label}
+        </button>
+        <a href={`mailto:${email}`} className={menuItemClass}>
+          Open mail app ↗
+        </a>
+        <span role="status" className="sr-only">
+          {label === 'Copy address' ? '' : label}
+        </span>
+      </div>
+    </>
   )
 }

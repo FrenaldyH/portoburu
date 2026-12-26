@@ -80,7 +80,7 @@ Enough React to read every file here:
    key lets React tell which item is which when the list changes.
 
 Only three places in this codebase hold state: `PhotoStack` (current photo, open viewer),
-`EmailPill` ("Copied"), and `useActiveSection` (active menu item). `Lightbox` has none of its
+`EmailPill` (the copy button's label), and `useActiveSection` (active menu item). `Lightbox` has none of its
 own: `PhotoStack` passes it the open photo and a function to change it. Everything else is a
 pure function: same data in, same markup out.
 
@@ -187,7 +187,7 @@ Tab, and lets them jump past the header.
 | `ThemeToggle.tsx` | Dark/light button | none (`Header` holds `theme`) | Sets `data-theme` on `<html>` |
 | `CreatureMenu.tsx` | Creature button and menu | `picked` | One saved choice per theme |
 | `Creature.tsx` | The creature on a canvas | `fixed` | The loop stops when the mouse rests; swatting the fly |
-| `EmailPill.tsx` | Email pill | `copied` | Address in a CSS tooltip, so hovering never resizes the pill |
+| `EmailPill.tsx` | Email pill with a menu | `label` | Copy the address or open the mail app |
 | `About.tsx` | About text and skills | none | Heading visible on phones only |
 | `GroupSection.tsx` | One group | none | Subheadings and anchors only when a group has several sections |
 | `SectionBody.tsx` | Picks the layout | none | `switch` on `kind` with a checked return type |
@@ -250,20 +250,19 @@ page behind it from scrolling.
 
 ### The email pill (`EmailPill`)
 
-Hovering or focusing the pill shows the address in a tooltip, with pure CSS
-(`group-hover/email:`). The pill itself never changes size. An earlier version replaced the label
-with the address, which caused a hover loop: the wider pill wrapped to the next line, away from
-the mouse; without the mouse it shrank and jumped back under it; and so on, many times a second.
-The rule to remember: **hover must not move or resize the element being hovered.** The tooltip is
-`absolute`, so it takes no space, and `pointer-events-none`, so the mouse passes through it.
+Opens a menu with the address and two named actions. "Copy address" calls
+`navigator.clipboard.writeText`; if the browser refuses, the label says so and the address can still
+be selected by hand. "Open mail app" is a `mailto:` link. An element with `role="status"` makes
+screen readers announce the result.
 
-Clicking calls `navigator.clipboard.writeText` and the tooltip says "Copied" for two seconds. If
-the browser refuses the clipboard, it falls back to a `mailto:` link. A visually hidden element
-with `role="status"` makes screen readers announce "Copied to clipboard".
+Two earlier versions explain why it is a menu. First the label turned into the address on hover: the
+wider pill wrapped to the next line, away from the mouse, shrank, jumped back, and flickered. The
+rule to remember: **hover must not move or resize the element being hovered.** Then a tooltip showed
+the address and a click copied it, but nothing told people so, and touch screens have no hover.
 
-### The menus (`CvMenu`, `CreatureMenu`, `ContactFab`, `PhoneNav`)
+### The menus (`CvMenu`, `EmailPill`, `CreatureMenu`, `ContactFab`, `PhoneNav`)
 
-All four use the browser's Popover API: `popoverTarget="cv-menu"` on a button opens the element with
+All five use the browser's Popover API: `popoverTarget="cv-menu"` on a button opens the element with
 that id and the `popover` attribute. For free, that gives closing with Esc or a click outside,
 keyboard focus returning to the button, and drawing above everything else.
 

@@ -11,7 +11,7 @@
  *   groupHeadingClass  section heading (ABOUT, PROJECTS, ...)
  *   roundButtonClass   round 44px icon button (theme, creature); add `grid` to show it.
  *                      Solid background, because on phones the page scrolls behind it
- *   menuClass          box of a popup menu (CvMenu, CreatureMenu, ContactFab, PhoneNav); its position comes from index.css
+ *   menuClass          box of a popup menu (CvMenu, EmailPill, CreatureMenu, ContactFab, PhoneNav); its position comes from index.css
  *   menuItemClass      one link in such a menu, at least 44px tall so it is easy to tap
  */
 export const pillClass =

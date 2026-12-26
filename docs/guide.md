@@ -41,7 +41,7 @@ Everything in the left column and the About block comes from `src/data/profile.t
 | `name`, `tagline` | Big name and the line under it |
 | `education`, `location` | Small gray lines under the tagline |
 | `about` | About paragraphs, one string per paragraph |
-| `socials` | Contact pills, in this order; the Email pill is added after them automatically |
+| `socials` | Contact links, in this order; the CV and Email pills come before them automatically |
 | `skills` | Skill tags under About |
 | `cv` | One link per language (see [Update the CV](#update-the-cv)) |
 
