@@ -20,6 +20,7 @@ import { Header } from './components/Header'
 import { PhoneNav } from './components/PhoneNav'
 import { Spotlight } from './components/Spotlight'
 import { groups } from './sections'
+import { Analytics } from '@vercel/analytics/react'
 
 export function App() {
   return (
@@ -45,6 +46,7 @@ export function App() {
       <CvPanel />
       <PhoneNav />
       <ContactFab />
+      <Analytics />
     </>
   )
 }
